@@ -1,13 +1,34 @@
 <script setup>
+import { RouterLink, useRouter } from 'vue-router';
+
+
+const router = useRouter();
+
+const redirectLogin = () => {
+  //기존 URL을 히스토리 스택에 추가하고 해당 URL로 이동
+  router.push('/login');
+}
+
+const redirectSignUp = () => {
+  router.push('/sign-up');
+}
 
 </script>
 
 <template>
   <header class="header">
-    <a class="logo" href="/">MeerkatGram</a>
+    <!-- 페이지 전체를 새로고침하지 않고 앱 내 경로를 이동할 때 쓰는 기능 -->
+    <RouterLink class="logo" to="/">MeerkatGram</RouterLink>
     <div class="header-actions">
-      <button class="btn btn-small btn-outline">로그인</button>
-      <button class="btn btn-small">회원가입</button>
+      <button 
+      class="btn btn-small btn-outline"
+      @click="redirectLogin()"
+      >로그인</button>
+
+      <button 
+      class="btn btn-small"
+      @click="redirectSignUp()"
+      >회원가입</button>
     </div>
 
   </header>
