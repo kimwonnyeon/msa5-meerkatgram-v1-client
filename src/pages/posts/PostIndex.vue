@@ -2,6 +2,7 @@
 import { onBeforeMount, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import myAxios from '../../api/myAxios';
+import loadFailedImg from '../../assets/common/load-failed.png'
 
 const posts = ref([]);
 const nextPage = ref(0);
@@ -26,7 +27,10 @@ const getpagination = async() => {
   }
 };
 
-
+const handleImageLoadError = (e)  => {
+  e.target.onError = null;// 대체 이미지도 실패할 경우 무한루프 방지 처리
+  e.target.src = loadFailedImg;//대체 이미지 삽입
+} 
 
 // ----------------------
 //라이프 사이클 훅스
@@ -39,7 +43,7 @@ onBeforeMount(getpagination);
     <div class="post-grid">
       <div v-for="post in posts" :key="post.id">
         <RouterLink class="post-thumb" :to="`/posts/${post.id}`">
-          <img :src="post.image" alt="">
+          <img :src="post.image || loadFailedImg " alt="게시글 리스트" @error="handleImageLoadError">
         </RouterLink>
       </div>
     </div>
