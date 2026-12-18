@@ -1,6 +1,8 @@
 <script setup>
 import { RouterLink, useRouter } from 'vue-router';
+import { useAuthStore } from '../store/useAuthStore';
 
+const authStore = useAuthStore();
 
 const router = useRouter();
 
@@ -13,6 +15,10 @@ const redirectSignUp = () => {
   router.push('/sign-up');
 }
 
+const logout = () => {
+  // TODO: 로그아웃 구현시 작업 계속
+  authStore.clearAuthStore();
+}
 </script>
 
 <template>
@@ -21,14 +27,21 @@ const redirectSignUp = () => {
     <RouterLink class="logo" to="/">MeerkatGram</RouterLink>
     <div class="header-actions">
       <button 
+      v-if="!authStore.isLoggedIn"
       class="btn btn-small btn-outline"
       @click="redirectLogin()"
       >로그인</button>
 
       <button 
+      v-if="!authStore.isLoggedIn"
       class="btn btn-small"
       @click="redirectSignUp()"
       >회원가입</button>
+      <button
+      v-if="authStore.isLoggedIn"
+      class="btn btn-small"
+      @click="logout()"
+      >로그아웃</button>
     </div>
 
   </header>
