@@ -19,10 +19,12 @@ const redirectSignUp = () => {
 const logout = async() => {
  try {
   await myAxios.post('/api/auth/logout');
+  authStore.clearAuthStore();
 
  } catch (error) {
-  
- }
+  console.error(error);
+  alert('로그아웃 처리에 실패했습니다.');
+}
 }
 </script>
 
