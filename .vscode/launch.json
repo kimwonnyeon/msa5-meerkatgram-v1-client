@@ -1,0 +1,22 @@
+{
+  //Vue 프로젝트를 실행 중인 Chrome 브라우저에 연결해서 디버깅하기 위한 설정 파일
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Chrome vue",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true,
+      "trace": true,
+      "skipFiles": [
+        "${workspaceFolder}/node_modules/**",
+        "**/@vite/**"
+      ]
+    }
+  ]
+}
