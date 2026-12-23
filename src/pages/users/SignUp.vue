@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
-import signUpVaildator from '../../utils/validator/domain/user/signUpValidator';
+import signUpValidator from '../../utils/validator/domain/user/signUpValidator';
 import myAxios from '../../api/myAxios'
 
 const router = useRouter();
@@ -35,11 +35,11 @@ const handleChangeProfile = (e) => {
 
 const handleSubmit = async () =>{
   // 유효성 검사
-  errors.value.email = signUpVaildator.email(signUpForm.value.email);
-  errors.value.password = signUpVaildator.password(signUpForm.value.password);
-  errors.value.confirmpassword = signUpVaildator.confirmPassword(signUpForm.value.password,signUpForm.value.confirmPassword);
-  errors.value.nickname = signUpVaildator.nickname(signUpForm.value.nickname);
-  errors.value.profile = signUpVaildator.profile(selectedFile);
+  errors.value.email = signUpValidator.email(signUpForm.value.email);
+  errors.value.password = signUpValidator.password(signUpForm.value.password);
+  errors.value.confirmpassword = signUpValidator.confirmPassword(signUpForm.value.password,signUpForm.value.confirmPassword);
+  errors.value.nickname = signUpValidator.nickname(signUpForm.value.nickname);
+  errors.value.profile = signUpValidator.profile(selectedFile);
   
   // Object.values: 잭체의 겂먼 가져와 배열로 반환하는 매서드
   // some: 루프를 돌려서 특정 조건을 확인하여 조건에 맞는 항목이 하나라도 있으면 ture
